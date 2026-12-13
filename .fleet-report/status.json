@@ -1,0 +1,9 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 491,
+  "head_before": "de91b30774da0142274ce579888d7b3857171703",
+  "fix_commits": [],
+  "build": {"ok": true, "sushi_errors": 0, "qa_errors": null, "qa_warnings": null},
+  "verdict": "not_ready",
+  "commented": false
+}
