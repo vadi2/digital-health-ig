@@ -2,7 +2,12 @@
 
 Adds three local codes to the screening and home visit CodeSystem (`screening-code-cs`): a referral to a RSNPMTSOIR (oncology) branch, a referral to a RSNPMTZMIR branch, and a screening invitation (`mserv-0007-00021..00023`). In the route CodeSystem (`route-codes-cs`) it adds two routes, "Mahalliy" (local) and "Tashqi" (external). It also renumbers the 8 existing route codes from `pharm-0001-0009/0011/0026/...` to `pharm-0001-0001..0008`, and removes the comments explaining why Intestinal and Parenteral are local codes.
 
-Build: SUSHI ran with 0 errors and 0 warnings. The IG Publisher generated the HTML pages but ran out of memory (OutOfMemoryError) in its final step, so there is no `qa.json`/`qa.html` and QA errors were not counted. Nothing in the diff suggests the PR adds QA errors.
+Build: SUSHI has 0 errors and 0 warnings. The IG Publisher build of PR head 6c712f9 finished: QA reports 1 error and 283 warnings (267 error/warning messages in `qa.xml`). **None of them come from this PR**; none involve `route-codes-cs` or `screening-code-cs`. They come from the branch being behind main (its last merge of main was on 2026-10-09):
+- 1 error: scripts committed in the repository root (`_build.sh`, `_genonce.sh`, etc.). Main has since removed them.
+- 264 warnings: overlapping ConceptMap mappings (substance, allergen, DMED position, lab panel, unit maps). Main has since suppressed these in `ignoreWarnings.txt`.
+- 2 `IG_DEPENDENCY_VERSION_WARNING_OLD` warnings and 1 `CODESYSTEM_CS_SUPP_NO_LANGUAGE` warning (`fhir-types-cs`), which are also not related to this PR.
+
+Upstream main at 4812994 has 0 errors and 0 warnings. Merging main into the PR branch should clear all of the above.
 
 ## Earlier feedback
 
@@ -32,5 +37,3 @@ None.
 ![Route codes after the PR](shot-1.png)
 *shot-1.png: route CodeSystem after the PR, with existing codes renumbered and `pharm-0001-0009` reused for "Mahalliy".*
 
-![Screening codes after the PR](shot-2.png)
-*shot-2.png: screening CodeSystem with the three new `mserv-0007-0002x` codes.*
