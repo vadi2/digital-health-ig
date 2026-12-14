@@ -37,4 +37,13 @@ Vadim's reviews of 23 and 26 November:
 - `shot-2.png`: UZ Core SubstanceDefinition key elements, with the sliced `classification` and the `code`/`name` structure.
 - `shot-3.png`: Substance name ValueSet: the national CodeSystem plus SNOMED CT concepts, with the supplement.
 
-Build note: SUSHI 0 errors, 0 warnings. The IG Publisher completed validation and rendered every page, but in this container the publisher was killed for lack of memory during the Jekyll step, so `qa.json` with error and warning counts was not produced (`build.ok` is false and the QA counts are null in `status.json`).
+## Build
+
+Built PR head 26fd4c3 with SUSHI and IG Publisher 6.0.0-snapshot1 (reports 3.0.11). SUSHI reported 0 errors and 0 warnings. `qa.json` reports **0 errors, 32473 warnings**, 10808 hints and 0 broken links. Upstream main @4812994, built with the same jar, has 0 errors and 0 warnings.
+
+None of the warnings come from the PR's own changes. They are all build-level page checks, not validation messages: `qa.xml` has no errors or warnings.
+
+- 32472 × "The script 'dhp-theme.js' / 'dhp-theme-init.js' / 'dhp-copy.js' did not come from a trusted template or the IG publisher … (this is not allowed on the HL7 ci-build)", once per page.
+- 1 × `expansions.xml`: "The XML can't be checked for what a browser would run … exceeds the 100,000 limit set by jdk.xml.maxGeneralEntitySizeLimit (this is not allowed on the ci-build)".
+
+Both come from the branch being 25 commits behind main. It predates #528, which added `no-cibuild-issues: true` to `sushi-config.yaml` to suppress these ci-build-only checks. Merging main should clear them. That assumes the CI check builds the merge with main; I did not rebuild to confirm it. The merge also brings the 0.14.0 version bump: the PR still builds as 0.13.0.

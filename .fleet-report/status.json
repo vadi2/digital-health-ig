@@ -2,8 +2,15 @@
   "repo": "digital-health-ig",
   "pr": 478,
   "head_before": "d6d5821b865d369e393e609a3134a3a755621eef",
-  "fix_commits": ["26fd4c3"],
-  "build": {"ok": false, "sushi_errors": 0, "qa_errors": null, "qa_warnings": null},
+  "fix_commits": [
+    "26fd4c3"
+  ],
+  "build": {
+    "ok": true,
+    "sushi_errors": 0,
+    "qa_errors": 0,
+    "qa_warnings": 32473
+  },
   "verdict": "not_ready",
   "commented": true
 }
