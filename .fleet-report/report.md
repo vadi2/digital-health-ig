@@ -2,10 +2,10 @@
 
 Adds a local `RegistryStatusCS` code system (`registered`, `deregistered`, `never-registered`, with uz/ru/en names) and a `RegistryStatusVS` value set over it, plus changelog entries in all three languages. Nothing else in the PR uses them.
 
-The IG Publisher could not finish here: the container killed it for lack of memory at about 7 GB. So this is a source-only review. SUSHI ran with 0 errors and 0 warnings, and `check-concepts.py`, `check_terminology_titles.py`, `check_artifact_versions.py` and `lint-changelog-links.sh` all pass.
+Build: SUSHI ran with 0 errors and 0 warnings. The IG Publisher full build of the PR head d5ac8e9 reports 0 errors and 0 warnings in QA (10365 hints), the same as main, so the PR adds no QA errors or warnings. `check-concepts.py`, `check_terminology_titles.py`, `check_artifact_versions.py` and `lint-changelog-links.sh` also pass.
 
 ![shot-1.png](shot-1.png)
-`shot-1.png`: the new code system's concepts with their uz/ru/en names, and the value set, which nothing binds to (rendered from the SUSHI output).
+`shot-1.png`: the concepts table on the built Registry status CodeSystem page.
 
 ## Mechanical fixes applied
 
