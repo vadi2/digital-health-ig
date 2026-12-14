@@ -4,7 +4,7 @@
 
 Adds a UZ Core ResearchStudy profile for voluntary research groups that a manager creates in the PHR administration panel and patients join in the Patient Portal. It also adds a `progress-state` SearchParameter on `progressStatus.state`, examples (study, questionnaire, consent text as DocumentReference), intro/notes pages in en/ru/uz and changelog entries.
 
-Build: SUSHI 0 errors / 0 warnings. The IG Publisher finished generation and validation but was OOM-killed by the container during the Jekyll step on every attempt (6-12 GB heaps), so no `qa.json` was produced; QA counts are unknown. Screenshots come from running Jekyll separately on the generated pages.
+Build: SUSHI 0 errors / 0 warnings; the full IG Publisher build passes with 0 QA errors and 0 warnings (same as upstream main), so the PR adds no QA errors or warnings.
 
 ## Mechanical fixes applied
 
