@@ -2,7 +2,9 @@
 
 Adds a new UZ Core ResearchSubject profile that records a patient's participation in a research study, such as a voluntary research group the patient joins in the Patient Portal after giving consent and answering a questionnaire. `progress.subjectState` is bound (required) to a new value set over the HL7 `research-subject-state` code system, with a supplement that adds ru/uz translations. The PR also adds three ResearchSubject examples (on-study, ineligible, off-study), a research-consent example on UZ Core Consent, intro/notes pages in three languages and changelog entries.
 
-Build: SUSHI has 0 errors and 0 warnings. The IG Publisher finished validation and page generation but was killed for lack of memory in the Jekyll step on this container (three attempts), so there is no `qa.json`. The validator CLI on the new resources reports 0 errors. Its only warnings are the usual missing-narrative (dom-6) warning on each example and a note that the value set does not pin the `research-subject-state` version. The screenshots come from running Jekyll separately on `temp/pages`.
+Build: SUSHI has 0 errors and 0 warnings. The IG Publisher build completes with 12 QA errors and 0 warnings; main has 0 errors and 0 warnings, so all 12 errors are new. Every one of them comes from the missing ResearchStudy:
+- `Reference_REF_CantResolve` on `ResearchSubject.study` in each of the three ResearchSubject examples (3 errors).
+- "Hyperlink 'ResearchStudy/example-voluntary-research-study' … does not resolve" in the narrative of each of the three examples (9 errors).
 
 ## Mechanical fixes applied
 
@@ -10,7 +12,7 @@ Build: SUSHI has 0 errors and 0 warnings. The IG Publisher finished validation a
 
 ## Feedback
 
-- All three ResearchSubject examples, and the JSON in the intro page, reference `ResearchStudy/example-voluntary-research-study`, which does not exist in the IG. The `study` link on every example page is broken. Add a ResearchStudy example for the voluntary research group, or point the examples at one that exists.
+- All three ResearchSubject examples, and the JSON in the intro page, reference `ResearchStudy/example-voluntary-research-study`, which does not exist in the IG. This produces all 12 QA errors the PR adds, so the build fails CI, and the `study` link on every example page is broken. Add a ResearchStudy example for the voluntary research group, or point the examples at one that exists.
 - `example-research-consent` is described as consent to research participation, but nothing in the resource says that. It has no provision purpose (for example `v3-ActReason#HRESCH`), no category, no regulatory basis and no link to the study. Read on its own, it is a blanket "permit" consent, so systems cannot tell it is consent to research.
 
 ## Questions for the author
