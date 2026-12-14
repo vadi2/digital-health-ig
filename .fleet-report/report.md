@@ -11,13 +11,17 @@ shot-2.png: the intro example of an excluded member: text only, no code.
 ![shot-3](shot-3.png)
 shot-3.png: the new extension page.
 
-Build: SUSHI 0 errors, 0 warnings. The IG Publisher rendered the pages (screenshots come from that build) but ran out of memory in its final HTML check, so there are no QA counts.
+Build: SUSHI 0 errors, 0 warnings. QA: 0 errors, 1 warning, 10370 hints. The warning is new compared with main (0 errors, 0 warnings):
+
+- `StructureDefinition-group-member-exclusion-reason`: "The Implementation Guide contains no examples for this extension".
 
 ## Mechanical fixes applied
 
 - Moved the new UZ Core Group changelog entry (en, ru, uz) from the top of *Changed* to its alphabetical place, as AGENTS.md requires.
 
 ## Feedback
+
+- The build has a new QA warning, "The Implementation Guide contains no examples for this extension", for `group-member-exclusion-reason`. CI allows 0 warnings, so this blocks the merge. Add an example instance that uses it, such as a Group example with an excluded member (`inactive` true, `period.end` set, and a coded `exclusionReason`). The JSON in the intro pages doesn't count, because the IG build doesn't treat it as an example.
 
 The extension's `valueCodeableConcept` has no binding at all. Yet the profile, intro and changelog say the reason is sent "as a code and text", and the only example carries text alone. Every other CodeableConcept extension in `Extensions.fsh` is bound to a ValueSet, and modelling guidelines §5.4 prescribes CodeSystem → ValueSet → binding. As it stands, each system will invent its own codes or send free text, and reasons can't be counted or filtered. Add a ValueSet of exclusion reasons, using SNOMED CT where a concept fits and local codes otherwise, with an explicit binding strength. Put a coded reason in the intro example too, or, if free text is really intended, say text-only and drop "code" from the wording.
 
