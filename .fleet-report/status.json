@@ -1,1 +1,1 @@
-{"repo":"digital-health-ig","pr":534,"head_before":"998108369254761c126cab993db09fde3c68ecf5","fix_commits":[],"build":{"ok":true,"sushi_errors":0,"qa_errors":null,"qa_warnings":null},"verdict":"not_ready","commented":false}
+{"repo": "digital-health-ig", "pr": 534, "head_before": "998108369254761c126cab993db09fde3c68ecf5", "fix_commits": [], "build": {"ok": true, "sushi_errors": 0, "qa_errors": 0, "qa_warnings": 0}, "verdict": "not_ready", "commented": false}

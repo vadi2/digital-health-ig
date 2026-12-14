@@ -2,7 +2,7 @@
 
 Adds a new UZ Core DocumentReference profile for documents whose content is carried in the resource. The first use case is the versioned text of the consent to join a voluntary research group, which a patient reads in the Patient Portal. The PR also adds a status ValueSet over the full R5 `document-reference-status` codes, an RU/UZ translation supplement for those codes, a consent-text example, intro and notes pages in en/ru/uz, and changelog entries.
 
-Build: SUSHI ran with 0 errors and 0 warnings. The IG Publisher validated everything, but the container ran out of memory during its Jekyll step, so no `qa.json` was written. Pages were then rendered with Jekyll on its own. The validator CLI found 0 errors in the new example, the CodeSystem, the ValueSet and both intro JSON examples; the only warning is dom-6 (no narrative).
+Build: SUSHI ran with 0 errors and 0 warnings. The full IG Publisher build of the PR head (998108369) has QA 0 errors and 0 warnings, the same as upstream main @4812994, so the PR adds no QA errors or warnings.
 
 ## Mechanical fixes applied
 
