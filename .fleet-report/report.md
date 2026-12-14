@@ -2,7 +2,12 @@
 
 Adds the UZ Core Slot profile, with intro and notes pages in en, ru and uz, a Schedule example and two Slot examples (free and booked), and changelog entries. It binds `status` (required) to HL7 slot status and `appointmentType` (preferred) to HL7 v2-0276, each through a new ru/uz supplement. It binds `specialty` to the existing profession specializations, and binds `serviceCategory` to a new local CodeSystem, AppointmentServiceCategoryCS, which has 30 codes.
 
-Build: SUSHI ran with 0 errors and 0 warnings. The IG Publisher got through validation and page generation, but the full run with Jekyll was killed for lack of memory in this container, so `qa.html` was not produced. Instead, the PR's own resources (the profile, CodeSystems, ValueSets and Schedule/Slot examples) and the three hand-written JSON examples in the intro page were checked with `validator_cli`: 0 errors. The only warnings were dom-6 (missing narrative) and ones that come from validating the files outside the full IG build.
+Build: SUSHI ran with 0 errors and 0 warnings. The full IG Publisher build (6.0.0-snapshot1) reported 1 QA error and 3 warnings. **The PR introduces none of them.** All four come from the PR branch's older base (5eb5b97), and upstream main has already fixed each one. Main has 0 errors and 0 warnings, and merging main into the PR clears them:
+- error: 12 scripts in the repository root (main has moved them to `scripts/`);
+- warning: scripts in sub-folders (main suppresses this in `ignoreWarnings.txt`);
+- 2 warnings: `Composition-example-medical-composition` has no en/ru narrative (main has changed UZCoreComposition).
+
+The three hand-written JSON examples in the intro page also pass `validator_cli` against the profile with 0 errors.
 
 ## Mechanical fixes applied
 
