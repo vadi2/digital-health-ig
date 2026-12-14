@@ -1,0 +1,3 @@
+# UZ Core (uzinfocom-org/digital-health-ig) main @ 4812994 — QA errors and warnings
+# columns: level<TAB>file<TAB>path<TAB>message-id<TAB>message
+# main has 0 errors and 0 warnings (1007 suppressed warnings); see baseline-info-messages.txt for the 10359 information messages
