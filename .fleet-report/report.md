@@ -2,10 +2,13 @@
 
 Adds seven codes to `DiagnosisTypeCS` (forensic diagnosis, collapse, aspiration, shock, multiple organ failure, cardiac arrhythmia, bleeding) for ambulance use. It also adds six `emer6-0001-*` codes to `EncounterTypeAmbulanceCS` (severe condition, accident, chronic disease, sudden illness, pregnancy/childbirth pathology, feldsher examination). Both CodeSystems sit behind required bindings: the `diagnosis-type` extension on Condition, and `Encounter.type[nationalType]` through `EncounterTypeVS`.
 
-Build: SUSHI gives 0 errors and 0 warnings. The IG Publisher was killed for running out of memory at 6 GB and again at 12 GB on this 15 GB machine. So this is a source-only review, with no QA numbers.
+Build: SUSHI 0 errors / 0 warnings; IG Publisher 0 QA errors / 0 warnings (10360 hints). The PR adds no new QA errors or warnings compared with main @4812994.
 
-![Added codes and issues](shot-1.png)
-*shot-1.png: the codes the PR adds, with the problems marked.*
+![DiagnosisTypeCS](shot-1.png)
+*shot-1.png: built `diagnosis-type-cs` page. The new `genc1-0001-00012` sits next to the existing `gencl-0001-00012` with the same display.*
+
+![EncounterTypeAmbulanceCS](shot-2.png)
+*shot-2.png: built `encounter-type-ambulance-cs` page. The new `emer6-0001-*` codes sit next to the existing `emer5-0006-*` encounter types.*
 
 ## Mechanical fixes applied
 
