@@ -1,0 +1,14 @@
+ValueSet: ActionParticipantRoleVS
+Id: action-participant-role-vs
+Title: "Action participant role"
+Description: "Action participant roles"
+* ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/action-participant-role-vs"
+* ^experimental = true
+* ^extension[0].url = $valueset-supplement
+* ^extension[=].valueCanonical = Canonical(ActionParticipantRoleCS)
+
+
+
+// Enumerated to match the supplement, which translates exactly these two roles.
+* include $sct#309343006
+* include $sct#106292003

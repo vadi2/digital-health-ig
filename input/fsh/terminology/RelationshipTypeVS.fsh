@@ -1,7 +1,7 @@
 ValueSet: RelationshipTypeVS
 Id: relationship-type-vs
 Title: "Relationship type"
-Description: "Relationship types in Uzbekistan"
+Description: "Relationship types"
 * ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/relationship-type-vs"
 * ^experimental = true
 * ^language = #uz
@@ -23,3 +23,7 @@ Description: "Relationship types in Uzbekistan"
 * include $v2-0131#O
 * include $v2-0131#U
 * include $v3-RoleCode#INTPRTER
+* include $v3-RoleCode#MTH
+* include $v3-RoleCode#FTH
+* include $v3-RoleCode#GUARD
+* include $v3-RoleCode#FAMMEMB

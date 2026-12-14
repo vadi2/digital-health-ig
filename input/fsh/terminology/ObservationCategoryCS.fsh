@@ -1,7 +1,7 @@
 CodeSystem: ObservationCategoryCS
 Id: observation-category-cs
 Title: "Observation category translations"
-Description: "Observation category with translations in Uzbek and Russian"
+Description: "Observation category supplement with translations in Uzbek and Russian"
 * insert SupplementCodeSystemDraft(observation-category-cs, $observation-category, 5.0.0)
 
 * #social-history
@@ -16,9 +16,9 @@ Description: "Observation category with translations in Uzbek and Russian"
   * ^designation[=].value = "Hayotiy muhim ko'rsatkichlar"
 * #imaging
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Визуализация"
+  * ^designation[=].value = "Медицинские снимки"
   * ^designation[+].language = #uz
-  * ^designation[=].value = "Tasvirlash"
+  * ^designation[=].value = "Tibbiy tasvirlar"
 * #laboratory
   * ^designation[0].language = #ru
   * ^designation[=].value = "Лаборатория"

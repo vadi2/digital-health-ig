@@ -9,7 +9,7 @@ name: DHP
 title: Uzbekistan Digital Health Platform
 description: National implementation guide for Uzbekistan using FHIR R5.
 status: draft # draft | active | retired | unknown
-version: 0.3.0
+version: 0.14.0
 fhirVersion: 5.0.0 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build
@@ -21,11 +21,16 @@ publisher:
   email: info@ssv.uz
 
 dependencies:
+  # HL7 Terminology — v3-RoleCode, v3-RoleClass va boshqa THO terminologiyalari
+  hl7.terminology.r5: 7.5.0
   # while we don't strictly needs this, this helps resolve the DICOM supplement correctly until tx.fhir.org can do this
   fhir.dicom:
     id: fhir_dicom
     uri: http://fhir.org/packages/fhir.dicom/ImplementationGuide/fhir.dicom
     version: 2025.2.20250411
+  # https://chat.fhir.org/#narrow/channel/215610-shorthand/topic/R5.20Questionnaires.20inheriting.20structuredefinition-implements
+  hl7.fhir.uv.extensions.r5: 5.4.0
+
 
 # the following are for offline use only
 #  hl7.fhir.uv.tools.r5: 0.5.0
@@ -52,7 +57,58 @@ dependencies:
 #     title: Examples Overview
 #     simpleExamples.xml:
 #     complexExamples.xml:
-#
+
+# Curated page order: drives the TOC and the prev/next page navigation.
+# Declaring pages: disables SUSHI auto-generation, so every narrative page
+# must be listed here or it drops out of the navigation.
+pages:
+  index.md:
+    title: Home
+  fhir-basics.md:
+    title: FHIR basics
+  how-to-read.md:
+    title: How to read this guide
+  general-guidance.md:
+    title: General guidance
+  must-support.md:
+    title: Must Support
+  identifiers.md:
+    title: Identifier systems
+  payor-identification.md:
+    title: Payor identification
+  vital-signs.md:
+    title: Vital signs
+  workflows.md:
+    title: Workflows
+    workflow-lab.md:
+      title: Laboratory order to result
+    workflow-immunization.md:
+      title: Immunization
+    workflow-referral.md:
+      title: e-Referral lifecycle
+    workflow-patient-journey.md:
+      title: Patient journey (Episode of Care)
+    workflow-prescription.md:
+      title: e-Prescription and dispensing
+    workflow-patient-registration.md:
+      title: Patient registration and attachment
+    workflow-supplies.md:
+      title: Supplies and stock
+    workflow-screening.md:
+      title: Population screening
+  forms.md:
+    title: Questionnaires
+  search.md:
+    title: Search
+  api-access.md:
+    title: API access
+  components.md:
+    title: Components
+  changelog.md:
+    title: Changelog
+  translationinfo.md:
+    title: Translation information
+
 #
 # The parameters property represents IG.definition.parameter. Rather
 # than a list of code/value pairs (as in the ImplementationGuide
@@ -65,14 +121,30 @@ dependencies:
 #
 parameters:
   special-url-base: https://terminology.dhp.uz/fhir/core
+  # external classifications shipped under their terminology.hl7.org canonical
+  special-url:
+    - http://terminology.hl7.org/CodeSystem/iccc-3
+    - http://terminology.hl7.org/CodeSystem/icd-o-3
+    # ICHI keeps WHO's own canonical: it is a linearization of the ICD-11 Foundation
+    # Component, so it shares the icd/release/11 namespace with ICD-11 MMS and ICF.
+    - http://id.who.int/icd/release/11/ichi
   excludettl: true
   excludexml: true
-  # language-translations-mode: preserve
-  # shownav: true
+  usage-stats-opt-out: true # times out often
+  language-translations-mode: preserve # per-language JSON copies keep the other languages as translation extensions
+  shownav: true # show next/previous page navigation tabs in header and footer
 
   pin-canonicals: pin-all
   apply-version: false # don't override the version in the knowledge resources
   default-version: true
+
+  show-inherited-invariants: false # hide invariants inherited from the base resource in profile tables
+
+  produce-jekyll-data: true # resources in _data feed search-index.json for search.html
+
+  # DHP is published at dhp.uz, not on the HL7 ci-build: don't report what only the ci-build
+  # forbids, such as the theme's own scripts (IG Publisher 3.0.10+ checks every page for them)
+  no-cibuild-issues: true
 
   # openehr: true
 
@@ -87,25 +159,6 @@ parameters:
 
 #   validation: [allow-any-extensions, no-broken-links]
 #
-# ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
-# │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
-# │ as a simple structure where the YAML key is the menu item name and the value is the URL.       │
-# │ The IG publisher currently only supports one level deep on sub-menus. To provide a             │
-# │ custom menu.xml file, do not include this property and include a `menu.xml` file in            │
-# │ input/includes. To use a provided input/includes/menu.xml file, delete the "menu"              │
-# │ property below.                                                                                │
-# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-menu:
-  Home: index.html
-  Guidance:
-    FHIR basics: fhir-basics.html
-    Identifiers: identifiers.html
-    Vital signs: vital-signs.html
-  API access: api-access.html
-  Artifacts: artifacts.html
-  Services: services.html
-  Changelog: changelog.html
-
 # ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
 # │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
 # │  resource. These properties are less commonly needed than those above.                         │

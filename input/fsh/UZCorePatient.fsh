@@ -9,19 +9,20 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
 * ^publisher = "Uzinfocom"
 
 * identifier 1..* MS
-  * extension contains data-absent-reason named data-absent-reason 0..1 MS
+  * value.extension contains data-absent-reason named data-absent-reason 0..1 MS
 * identifier.use from IdentifierUseVS (required)
 * identifier.type from IdentifierTypeVS (required)
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
-* identifier ^slicing.description = "Ways a practitioner can be identified"
+* identifier ^slicing.description = "Ways a patient can be identified"
 * identifier ^slicing.ordered = false
 * identifier contains nationalId 0..1 MS and
-    passportLocal 0..1 MS and
-    passportInternational 0..1 MS and
+    passportLocal 0..* MS and
+    passportInternational 0..* MS and
     passportForeign 0..1 MS and
-    birthCertificate 0..1 MS and
+    pensionNumber 0..1 MS and
+    birthCertificate 0..* MS and
     driversLicense 0..1 MS and
     driversLicenseForeign 0..1 MS and
     diplomaticPassport 0..1 MS and
@@ -33,18 +34,19 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
     unknownPatient 0..1 MS
 
 * identifier[passportLocal]
+  * ^short = "Local passport / ID card number"
+  * ^definition = "Local (internal) passport number, shared by the modern ID card and the older book-form passport. Set use = official for the credential currently in force (typically the ID card) and use = old for a superseded paper passport number."
   * system 1..1 MS
   * system = $passport-local
   * type 1..1 MS
-  * type = $identifier-type#PPN "Passport number"
-  * use = #official
+  * type = $identifier-type#PPN
   * value 1..1 MS
 
 * identifier[passportInternational]
   * system 1..1 MS
   * system = $passport-international
   * type 1..1 MS
-  * type = $identifier-type#PPN "Passport number"
+  * type = $identifier-type#PPN
   * use = #official
   * value 1..1 MS
 
@@ -54,31 +56,33 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system from ForeignPassportSystemVS (required)
   * type 1..1 MS
-  * type = $identifier-type#PPN "Passport number"
+  * type = $identifier-type#PPN
   * use = #official
   * value 1..1 MS
 
 * identifier[nationalId]
+  * ^short = "PINFL of the patient"
   * system 1..1 MS
   * system = $nationaluniqueID
   * type 1..1 MS
-  * type = $identifier-type#NI "National unique individual identifier"
+  * type = $identifier-type#NI
   * use = #official
   * value 1..1 MS
 
 * identifier[birthCertificate]
+  * ^short = "Birth certificate number"
+  * ^definition = "Birth certificate number. A person whose birth certificate was replaced holds more than one. Set use = official for the certificate currently in force and use = old for a superseded one."
   * system 1..1 MS
   * system = $birthcertificate
   * type 1..1 MS
-  * type = $identifier-type#BCT "Birth Certificate"
-  * use = #official
+  * type = $identifier-type#BCT
   * value 1..1 MS
 
 * identifier[driversLicense]
   * system 1..1 MS
   * system = $driverslicense
   * type 1..1 MS
-  * type = $identifier-type#DL "Driver's license number"
+  * type = $identifier-type#DL
   * use = #official
   * value 1..1 MS
 
@@ -88,7 +92,7 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system from ForeignDriversLicenseSystemVS (required)
   * type 1..1 MS
-  * type = $identifier-type#DL "Driver's license number"
+  * type = $identifier-type#DL
   * use = #official
   * value 1..1 MS
 
@@ -96,7 +100,7 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system = $diplomaticpassport
   * type 1..1 MS
-  * type = $identifier-type#DP "Diplomatic Passport"
+  * type = $identifier-type#DP
   * use = #official
   * value 1..1 MS
 
@@ -104,7 +108,7 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system = $healthcard
   * type 1..1 MS
-  * type = $identifier-type#HC "Health card number"
+  * type = $identifier-type#HC
   * use = #official
   * value 1..1 MS
 
@@ -112,7 +116,7 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system = $militaryID
   * type 1..1 MS
-  * type = $identifier-type#MI "Military ID number"
+  * type = $identifier-type#MI
   * use = #official
   * value 1..1 MS
 
@@ -120,43 +124,57 @@ Description: "Uzbekistan Core Patient profile, used to represent patients admini
   * system 1..1 MS
   * system = $penitentiaryinstitution
   * type 1..1 MS
-  * type = $identifier-type#PCN "Penitentiary/correctional institution Number"
+  * type = $identifier-type#PCN
   * use = #official
   * value 1..1 MS
 
 * identifier[medicalRecordTemp]
-  * ^short = "Temporary medical record number assigned by organization"
-  * ^definition = "Organization-specific temporary medical record identifier. Each organization uses its tax ID (Soliq) to create a unique namespace. System URI pattern: https://dhp.uz/fhir/core/sid/pid/uz/prn/{soliq-id}/mrt where {soliq-id} is replaced with the organization's tax identification number."
+  * ^short = "Temporary medical record number for unidentified patients (preferred)"
+  * ^definition = "Organization-specific temporary medical record identifier for unidentified patients (e.g., unconscious patients who cannot provide identification). Use this identifier when the receiving healthcare organization is known. Each organization uses its tax ID (Soliq) to create a unique namespace. System URI pattern: https://dhp.uz/fhir/core/sid/pid/uz/prn/{soliq-id}/mrt where {soliq-id} is replaced with the organization's tax identification number. This is the preferred approach over unknownPatient because it provides traceability to the issuing organization."
   * system 1..1 MS
   * system = $temp-medical-record-pattern
   * type 1..1 MS
-  * type = $identifier-type#MRT "Temporary Medical Record Number"
+  * type = $identifier-type#MRT
   * use = #temp
   * value 1..1 MS
 
 * identifier[unknownPatient]
-  * ^short = "Unknown patient code (fallback when organization ID unavailable)"
-  * ^definition = "Identifier for unknown patients when identity cannot be immediately established and the organization's tax ID is not available. This is a fallback; prefer using organization-scoped temporary medical record numbers when possible."
+  * ^short = "Unknown patient code (fallback, prefer medicalRecordTemp)"
+  * ^definition = "Identifier for unidentified patients (e.g., unconscious patients who cannot provide identification) when the receiving healthcare organization's tax ID is not available. This is a fallback; prefer using organization-scoped temporary medical record numbers (medicalRecordTemp) whenever the organization is known, as they provide better traceability."
   * system 1..1 MS
   * system = $unknownpatient
   * type 1..1 MS
-  * type = $identifier-type#MR "Medical record number"
+  * type = $identifier-type#MR
   * use = #temp
   * value 1..1 MS
 
-* extension contains patient-nationality named nationality 0..1 MS and
+* identifier[pensionNumber]
+  * ^short = "Used to identify a patient's pension status and pension type."
+  * ^definition = "Naming system defining the pension number identifier issued by the Ministry of Finance of the Republic of Uzbekistan (Pension Fund), as referenced by the national identifier system and integrated with the e-government platform (iskm.egov.uz/minfin/services/pension/pinnp). The pension number associated with different pension types, including old-age pension, disability pension, survivor's pension, and other pension categories."
+  * system 1..1 MS
+  * system = $pension-number
+  * type 1..1 MS
+  * type = $identifier-type#PEN
+  * use = #official
+  * value 1..1 MS
+
+* extension contains PatientNationality named nationality 0..1 MS and
     patient-citizenship named citizenship 0..1 MS and
     ManagingOrganizationAttachment named managingOrganizationAttachment 0..1 MS
 * extension[nationality].extension[code].valueCodeableConcept from NationalityVS (required)
 * extension[citizenship].extension[code].valueCodeableConcept from ISO3166_2 (required)
 * gender MS
+* gender from AdministrativeGenderVS (required)
   * extension contains GenderOtherUZ named gender-other 0..1 MS
 * obeys uzcore-gender-other-2
 * insert IntAndUzAddressRules
 * maritalStatus from MaritalStatusVS (required)
 * insert HumanName
+* insert MultilingualHumanName
 * active MS
 * birthDate MS
+* managingOrganization MS
+* managingOrganization only Reference(UZCoreOrganization)
 
 Instance: example-salim
 InstanceOf: UZCorePatient
@@ -164,12 +182,13 @@ Description: "Example of a patient named Salim"
 Usage: #example
 * language = #ru
 * identifier[nationalId]
-  * value = "30211975910033"
+  * value = "12345678912345"
 * identifier[passportLocal]
   * value = "AC1234567"
 * identifier[passportInternational]
   * value = "AA1234567"
 * identifier[birthCertificate]
+  * use = #official
   * value = "I-МЯ №123456"
 * identifier[driversLicense]
   * value = "AAA123456"
@@ -207,8 +226,8 @@ Usage: #example
   * relationship = $v2-0131#N "Next-of-Kin"
   * name.text = "Ваисов Раис"
   * gender = #male
-* maritalStatus = $v3-MaritalStatus#W "Вдовец, вдова"
-* extension[nationality].extension[code].valueCodeableConcept = NationalityCS#23 "Азербайджанцы"
+* maritalStatus = $v3-MaritalStatus#W
+* extension[nationality].extension[code].valueCodeableConcept = $nationality-cs#23 "КАРЕЛ/КАРЕЛКА"
 * extension[managingOrganizationAttachment].valueDate = "2024-03-15"
 
 Instance: example-david
@@ -242,9 +261,9 @@ Usage: #example
   * relationship = $v2-0131#C "Emergency Contact"
   * name.text = "Саидов Саид"
   * gender = #male
-* maritalStatus = $v3-MaritalStatus#M "Состоит в браке"
+* maritalStatus = $v3-MaritalStatus#M
 * multipleBirthInteger = 2
-* extension[nationality].extension[code].valueCodeableConcept = NationalityCS#32 "Армяне"
+* extension[nationality].extension[code].valueCodeableConcept = $nationality-cs#33 "НЕМЕЦ/НЕМКА"
 
 Instance: example-emma
 InstanceOf: UZCorePatient
@@ -278,6 +297,86 @@ Usage: #example
   * relationship = $v2-0131#C "Emergency Contact"
   * name.text = "Isabella"
   * gender = #female
-* maritalStatus = $v3-MaritalStatus#U "Unmarried"
+* maritalStatus = $v3-MaritalStatus#U
 * multipleBirthInteger = 2
-* extension[nationality].extension[code].valueCodeableConcept = NationalityCS#42 "British"
+* extension[nationality].extension[code].valueCodeableConcept = $nationality-cs#42 "TURKMAN"
+
+Instance: example-unidentified-patient
+InstanceOf: UZCorePatient
+Description: "Unidentified patient brought in unconscious, with no identifier available. Patient.identifier is mandatory (1..*), so rather than inventing a fake value the single identifier carries a data-absent-reason extension - the resource still validates without fabricating data."
+Usage: #example
+* identifier
+  * use = #temp
+  * value.extension[data-absent-reason].valueCode = #unknown
+* active = true
+* name
+  * use = #anonymous
+  * text = "Unidentified patient"
+
+Instance: example-nodira
+InstanceOf: UZCorePatient
+Description: "Example of a patient named Nodira, the subject of the state-insurance referral approval workflow examples"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000003"
+* active = true
+* name
+  * use = #usual
+  * text = "Karimova Nodira Anvarovna"
+    * extension[translation]
+      * extension[lang].valueCode = #ru
+      * extension[content].valueString = "Каримова Нодира Анваровна"
+  * family = "Karimova"
+    * extension[translation]
+      * extension[lang].valueCode = #ru
+      * extension[content].valueString = "Каримова"
+  * given = "Nodira"
+    * extension[translation]
+      * extension[lang].valueCode = #ru
+      * extension[content].valueString = "Нодира"
+  * suffix = "Anvarovna"
+    * extension[translation]
+      * extension[lang].valueCode = #ru
+      * extension[content].valueString = "Анваровна"
+* gender = #female
+* birthDate = "1985-03-05"
+
+Instance: example-jasur
+InstanceOf: UZCorePatient
+Title: "Example UZ Core Patient - Child"
+Description: "Example of a child whose mother is recorded against them - the relationship itself is held by the RelatedPerson example-mother-of-a-child"
+Usage: #example
+* language = #uz
+* identifier[nationalId]
+  * value = "90000000000005"
+* identifier[birthCertificate][0]
+  * use = #official
+  * value = "II-ЮА №654321"
+* identifier[birthCertificate][1]
+  * use = #old
+  * value = "I-ЮА №123789"
+* active = true
+* name
+  * use = #usual
+  * text = "Karimov Jasur Bekzodovich"
+  * family = "Karimov"
+  * given = "Jasur"
+  * suffix = "Bekzodovich"
+  * period.start = "2015-06-20"
+* telecom
+  * system = #phone
+  * value = "+998901112233"
+  * use = #mobile
+  * rank = 1
+  * period.start = "2015-06-20"
+* gender = #male
+* birthDate = "2015-06-20"
+* address[uzAddress]
+  * use = #home
+  * type = #physical
+  * line = "2 квартал 13 дом 12 квартира"
+  * country = "UZ"
+  * district = "1703206"
+  * city = "22070011"
+  * period.start = "2015-06-20"

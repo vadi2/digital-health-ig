@@ -1,0 +1,20 @@
+{
+  "url" : "https://dhp.uz/fhir/core/ImplementationGuide/uz.dhp.core",
+  "name" : "DHP",
+  "title" : "Uzbekistan Digital Health Platform",
+  "description" : "National implementation guide for Uzbekistan using FHIR R5.",
+  "status" : "draft",
+  "package-id" : "uz.dhp.core",
+  "ig-ver" : "0.14.0",
+  "date" : "Mon, 14 Dec, 2026 06:22:47 +0000",
+  "dateISO8601" : "2026-12-14T06:22:47+00:00",
+  "errs" : 0,
+  "warnings" : 0,
+  "hints" : 10360,
+  "broken-links" : 0,
+  "suppressed-hints" : 62,
+  "suppressed-warnings" : 1007,
+  "version" : "5.0.0",
+  "tool" : "6.0.0-snapshot1 (3)",
+  "maxMemory" : 8156636168
+}

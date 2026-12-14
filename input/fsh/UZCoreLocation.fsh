@@ -2,7 +2,7 @@ Profile: UZCoreLocation
 Parent: Location
 Id: uz-core-location
 Title: "UZ Core Location"
-Description: "Uzbekistan Core Location profile, used to define locations of healthcare services"
+Description: "Uzbekistan Core Location profile, used to define physical places and areas, such as the buildings, wards and beds where healthcare services are provided or a mahalla set as a public health risk zone"
 * ^experimental = true
 * ^status = #active
 * ^date = "2025-03-13"
@@ -14,9 +14,9 @@ Description: "Uzbekistan Core Location profile, used to define locations of heal
 * identifier ^slicing.rules = #open
 * identifier ^slicing.description = "Ways an organization can be categorized"
 * identifier ^slicing.ordered = false
-* identifier contains taxId 0..1 MS and unit 0..1 MS
+* identifier contains unit 0..1 MS
 
-* insert TaxIdentifier
+//* insert TaxIdentifier
 * identifier[unit]
   * ^short = "Unique identifier of the location unit (branch, ward, bed)"
   * system 1..1 MS
@@ -31,6 +31,7 @@ Description: "Uzbekistan Core Location profile, used to define locations of heal
 
 * insert UzAddressRules
 * insert MultilingualName(локации)
+* name 0..1
 * status from LocationStatusVS (required)
 
 * type.coding ^slicing.discriminator.type = #value
@@ -51,8 +52,8 @@ InstanceOf: UZCoreLocation
 Description: "Example of an organization location"
 Usage: #example
 * language = #uz
-* identifier[taxId]
-  * value = "200935935"
+// * identifier[taxId]
+//   * value = "200935935"
 * status = #active
 * mode = #instance
 * name = "Respublika onkologiya markazi"
@@ -106,3 +107,20 @@ Description: "Example of psychiatric hospital"
 * mode = #instance
 * name = "Toshkent shahar 1-sonli shifoxona"
 * address.text = "Toshkent shahar, Chilonzor tumani, Katta Qo'yliq 45"
+
+Instance: example-mahalla-zone-location
+InstanceOf: UZCoreLocation
+Usage: #example
+Title: "Example UZ Core Location - Mahalla Zone"
+Description: "A mahalla for which a manager has set a public health alert level after confirmed cases of an intestinal infection."
+* language = #uz
+* status = #active
+* mode = #instance
+* form = $location-physical-type#area
+* name = "Novza mahallasi"
+* address.type = #physical
+* address.text = "Toshkent shahar, Chilonzor tumani, Novza mahallasi"
+* address.city = "103-0117"
+* address.district = "1726294"
+* address.state = "1726"
+* address.country = "UZ"

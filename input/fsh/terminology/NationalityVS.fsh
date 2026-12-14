@@ -1,8 +1,8 @@
 ValueSet: NationalityVS
 Id: nationality-vs
-Description: "Nationality"
-Title:  "Defines a nationality of a person as used in Uzbekistan"
-* ^url = "https://terminology.dhp.uz/fhir/core/ValueSet/nationality-vs"
+Title: "Nationality"
+Description: "Nationalities of a person as used in Uzbekistan, from dmp.uz"
 * ^experimental = true
+* ^status = #active
 * ^language = #uz
 * include codes from system nationality-cs

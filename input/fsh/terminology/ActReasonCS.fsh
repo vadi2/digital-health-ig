@@ -68,3 +68,54 @@ Description: "Act reason supplement with translations in Uzbek and Russian"
   * ^designation[=].value = "операции с информацией для оказания экстренной медицинской помощи"
   * ^designation[+].language = #uz
   * ^designation[=].value = "emergency health care information operations"
+
+
+
+//Immunization Status Reason Codes
+* #IMMUNE "immunity"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "immunitet"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "иммунитет"
+
+* #MEDPREC "medical precaution"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "tibbiy ehtiyot chorasi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "Временный отказ от вакцинации по медицинским показаниям"
+
+* #OSTOCK "product out of stock"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "sotuvda yo'q"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "отсутствие товара на складе"
+
+* #PATOBJ "patient objection"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "bemorning e'tirozi"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "возражение пациента"
+
+* #PHILISOP "philosophical objection"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "dunyoqarash sababli e'tiroz"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "отказ по мировоззренческим убеждениям"
+
+* #RELIG "religious objection"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "diniy e'tiqod sababli e'tiroz"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "отказ по религиозным убеждениям"
+
+* #VACEFF "vaccine efficacy concerns"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "vaksina samaradorligi shubhali"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "сомнения в эффективности вакцины"
+
+* #VACSAF "vaccine safety concerns"
+  * ^designation[0].language = #uz
+  * ^designation[=].value = "vaksina xavfsizligidan xavotir"
+  * ^designation[+].language = #ru
+  * ^designation[=].value = "опасения по поводу безопасности вакцины"

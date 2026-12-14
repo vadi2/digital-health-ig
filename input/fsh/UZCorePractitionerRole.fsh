@@ -12,6 +12,8 @@ Description: "Uzbekistan Core PractitionerRole profile, used to define roles of 
 * identifier.use from IdentifierUseVS (required)
 * identifier.type from IdentifierTypeVS (required)
 
+* code 1..1 MS
+
 * active and practitioner and organization and code and specialty and location and healthcareService MS
 
 * specialty.coding ^slicing.discriminator.type = #value
@@ -38,7 +40,7 @@ Description: "Uzbekistan Core PractitionerRole profile, used to define roles of 
   * system 1..1 MS
   * system = "https://terminology.dhp.uz/fhir/core/CodeSystem/position-and-profession-cs"
   * code 1..1 MS
-  * code from practitioner-role-vs (required)
+  * code from position-and-profession-vs (required)
 
 Instance: example-practitionerrole
 InstanceOf: UZCorePractitionerRole
@@ -51,3 +53,45 @@ Usage: #example
 * code = position-and-profession-cs#2212.14 "Vrach ginekolog"
 * specialty = profession-specialization-cs#394585009 "Akusherlik va ginekologiya"
 * healthcareService = Reference(HealthcareService/example-healthcareservice)
+
+Instance: example-practitionerrole-freetext
+InstanceOf: UZCorePractitionerRole
+Description: "Example of a practitioner's role with a freetext description"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-practitioner)
+* organization = Reference(Organization/example-organization)
+* code.text = "Surgeon at Republican Specialized Scientific Center of Surgery, inpatient care"
+* healthcareService = Reference(HealthcareService/example-healthcareservice)
+
+Instance: example-patronage-nurse-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Patronage Nurse"
+Description: "The patronage nurse role of a family polyclinic nurse"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-patronage-nurse)
+* code = position-and-profession-cs#3221.15 "Patronaj hamshirasi"
+
+Instance: example-physiotherapist-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Physiotherapist"
+Description: "The physiotherapy doctor role of a practitioner who prescribes and carries out therapeutic massage"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-physiotherapist)
+* code = position-and-profession-cs#2264.1 "Vrach fizioterapevt"
+
+Instance: example-internist-role
+InstanceOf: UZCorePractitionerRole
+Title: "Example UZ Core PractitionerRole - Internist"
+Description: "The internist role of a doctor who examines blood donors and lifts their medical deferrals"
+Usage: #example
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-internist)
+* code = position-and-profession-cs#2212.113 "Vrach terapevt"
+* specialty = profession-specialization-cs#419192003 "Ichki kasalliklar"
