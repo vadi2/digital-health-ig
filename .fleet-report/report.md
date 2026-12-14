@@ -4,7 +4,7 @@ Adds 11 codes, `organ0001.00146`–`00156`, to the [Location types](CodeSystem-l
 
 ## Mechanical fixes applied
 
-None. The new Uzbek displays already use the canonical `ʻ` (U+02BB). The orthography linter reports nothing on the new lines, and SUSHI builds with 0 errors and 0 warnings. The IG Publisher couldn't finish here: the container kills it for running out of memory, even with a 12 GB heap. So there are no QA results, and this review is source-only.
+None. The new Uzbek displays already use the canonical `ʻ` (U+02BB). The orthography linter reports nothing on the new lines, and SUSHI builds with 0 errors and 0 warnings. The full IG Publisher build of the current PR head (`354f914`) gives 0 QA errors and 0 warnings (10360 hints), so the PR introduces no QA errors or warnings.
 
 ## Feedback
 
@@ -18,4 +18,4 @@ None. The new Uzbek displays already use the canonical `ʻ` (U+02BB). The orthog
 
 ## Screenshots
 
-- `shot-1.png`: the new codes `00146`–`00156` with their uz/ru/en names, rendered from the pre-rendered CodeSystem JSON because the IG wasn't built.
+- `shot-1.png`: the new codes `00146`–`00156` at the end of the built Location types CodeSystem page.
