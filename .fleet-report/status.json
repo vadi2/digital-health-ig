@@ -1,0 +1,45 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 499,
+  "head_before": "488b43acfa84be8a65f109cb6c1b80f5b4cea233",
+  "bucket": "author",
+  "fix_commits": [
+    {
+      "sha": "50faf20",
+      "what": "merge upstream main; resolve en/ru/uz changelog conflicts and move the Schedule entry to In development"
+    },
+    {
+      "sha": "e5c9418",
+      "what": "fix Schedule CapabilityStatement anchor in en/ru/uz notes pages (#Schedule1-35 to #Schedule1-57)"
+    }
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 2,
+  "sushi_errors_after": 2,
+  "findings": [
+    {
+      "kind": "author",
+      "text": "serviceCategory binds AppointmentServiceCategoryVS and the example uses appointment-service-category-cs#270 \"Konsultatsiya\" (Consultation), but neither artifact is defined in FSH (only in the Excel/CSV upload). This is both SUSHI errors and the failing CI, and it breaks the changelog link and the intro and Quick Start examples. The author must add the CodeSystem and ValueSet (OriginalCodeSystem, terminology.dhp.uz canonical, ru/uz designations), after checking that the HL7 service-category set or SNOMED CT does not already cover these codes, and settle the code format (bare numeric 270 vs the national xxx-0001-000NN style), or bind to an existing value set such as ServiceCategoriesVS."
+    },
+    {
+      "kind": "author",
+      "text": "The example does not hold together: a general practitioner's office schedule with specialty profession-specialization-cs#408443003 \"Umumiy tibbiy amaliyot\" (General medical practice) has as actors example-practitionerrole, a gynaecologist (position-and-profession-cs#2212.14 \"Vrach ginekolog\" (Gynaecologist), specialty 394585009 \"Akusherlik va ginekologiya\" (Obstetrics and gynecology)), and example-location, a psychiatric hospital rather than the room the intro describes. It needs a GP PractitionerRole and a room Location example, or a scenario that matches the existing instances."
+    },
+    {
+      "kind": "author",
+      "text": "The profile Description and planningHorizon ^short say \"UZ Core Slots\", but no UZ Core Slot profile exists in main or this PR. The intro and changelog say plain Slot. The author should say whether a UZ Core Slot profile is planned; if not, write \"Slots\"."
+    },
+    {
+      "kind": "author",
+      "text": "Both bindings are preferred. The UZ Core PractitionerRole binds specialty to the same profession-specialization-vs as required (on a slice), so consider whether Schedule.specialty should be at least extensible for consistency; that is a modelling decision."
+    },
+    {
+      "kind": "mechanical",
+      "text": "The PR conflicted with main in the en/ru/uz changelogs because 0.15.0 was released. Merged main, kept main's text and moved the UZ Core Schedule entry to In development / Added in sorted order."
+    },
+    {
+      "kind": "mechanical",
+      "text": "The notes pages (en/ru/uz) linked CapabilityStatement anchor #Schedule1-35. Schedule is entry 57 in rest.resource, so it is now #Schedule1-57."
+    }
+  ]
+}
