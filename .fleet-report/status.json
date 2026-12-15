@@ -1,0 +1,28 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 554,
+  "head_before": "fee492d9052a4cf24d94f0834f5d9d6983f12eb3",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "c07cd9c", "what": "Merge upstream main; changelog conflicts in en/ru/uz resolved by keeping both In development entries"},
+    {"sha": "e19c8ee", "what": "Sort In development changelog entries alphabetically (en, uz)"},
+    {"sha": "45c6dae", "what": "Target UZ Core profiles in participant.onBehalfOf, reason and managingOrganization (guideline 4)"},
+    {"sha": "30581c9", "what": "Turn the intro's Must Support prose into a list in en/ru/uz (guideline 5.7)"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "participant.member is limited to Practitioner, PractitionerRole and Organization, dropping UZCorePatient, UZCoreRelatedPerson and CareTeam; subject drops Group. With the access-control wording in the intro, a generic uz-core-careteam is being fitted to one use case (breaking-change kinds 1 and 14). Ask whether patients, family caregivers and non-patient teams must be representable."},
+    {"kind": "author", "text": "participant.coverage[x] is 1..1, Period only, and coveragePeriod.start is 1..1 on every participant (kind 10). Ask which sending systems have participation start dates today."},
+    {"kind": "author", "text": "Ten released profiles still reference base CareTeam (EpisodeOfCare careTeam, CarePlan custodian/contributor, Provenance, Goal, Procedure, MedicationDispense, ChargeItem, SupplyRequest, Group), and CarePlan/Encounter careTeam are unconstrained, though the intro says they reference this team. Retargeting is a breaking narrowing (kind 11): decide whether to retarget now with a Breaking changes entry or announce it a release ahead."},
+    {"kind": "author", "text": "participant.role is not Must Support, has no binding and is absent from the example; ActionParticipantRoleVS already exists with ru/uz translations."},
+    {"kind": "author", "text": "The participation rule in the intro (team status plus coveragePeriod as a basis for access) ignores CareTeam.period and names no access policy; the domain owner should confirm it belongs in UZ Core."},
+    {"kind": "author", "text": "status has no binding to a ru/uz translated value set, unlike sibling profiles (e.g. EpisodeOfCare); needs a care-team-status supplement and value set."},
+    {"kind": "author", "text": "Guideline 5.7 page structure: the intro lacks 'Building the JSON, step by step' (3-4 validated examples), and the notes lack create, update with If-Match, and a Related section, in all three languages."},
+    {"kind": "mechanical", "text": "Conflicts with main in the three changelogs (both sides additive). Fixed by merge c07cd9c."},
+    {"kind": "mechanical", "text": "In development changelog entries out of alphabetical order in en and uz after the merge. Fixed in e19c8ee."},
+    {"kind": "mechanical", "text": "participant.onBehalfOf, managingOrganization and reason left at base targets though UZCoreOrganization and UZCoreCondition exist (guideline 4). Fixed in 45c6dae."},
+    {"kind": "mechanical", "text": "Intro Must Support section written as prose; guideline 5.7 requires a list. Fixed in 30581c9."}
+  ]
+}
