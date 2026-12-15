@@ -1,5 +1,9 @@
 ### In development
 
+#### Added
+
+[Registry status](ValueSet-registry-status-vs.html) tells whether a patient is registered in a registry, has been deregistered, or has never been registered, using codes from the new local [Registry status](CodeSystem-registry-status-cs.html) code system with Uzbek, Russian and English names.
+
 #### Documentation
 
 On every Questionnaire page, the link that opened the form in the NLM form viewer now opens it on the [Questionnaires](forms.html) page instead, and each form there can be linked to as `forms.html#` followed by its id.
