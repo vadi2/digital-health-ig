@@ -1,0 +1,48 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 321,
+  "head_before": "bc385c107cf1f582a0796b2f629214dd906f74ad",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 1,
+  "sushi_errors_after": 1,
+  "findings": [
+    {
+      "kind": "author",
+      "text": "Committed merge conflict markers in input/fsh/UZCoreServiceRequest.fsh:66-69 break SUSHI; the conflicted line re-narrows supportingInfo (reverses the 0.11.0 widening), which is a content decision."
+    },
+    {
+      "kind": "author",
+      "text": "Stale branch (157 commits behind) conflicts with main in 7 files (ServiceRequest reason slices/orderDetail/location, HealthcareService txmkCategory slice, category VS incl. 439708006 Home visit used by NursingServiceRequests, ObservationDayCS). Needs author rebase; resolution needs content decisions."
+    },
+    {
+      "kind": "author",
+      "text": "Deletes released ObservationDayCS.fsh (unrelated to PR, changelog still links it)."
+    },
+    {
+      "kind": "author",
+      "text": "Drops released 310422005 Prevention/screening invitation from required-bound ServiceRequestCategoriesVS without changelog entry; supplement keeps it orphaned."
+    },
+    {
+      "kind": "author",
+      "text": "Rebinds HealthcareService labCategory slice code to service-request-categories-vs; SNOMED CT codes cannot match the slice's fixed LabCategoriesCS system; out of scope."
+    },
+    {
+      "kind": "author",
+      "text": "Changelog en/ru/uz line reverted to old unlinked 'UZ Core ServiceRequest Laboratory profile' text (stale copy)."
+    },
+    {
+      "kind": "author",
+      "text": "Category relabels 165197003 Diagnostic assessment and 25179006 Whole blood unit collection change ru/uz meaning with no changelog entry; domain question whether these concepts match national categories."
+    },
+    {
+      "kind": "mechanical",
+      "text": "ignoreWarnings entry for sr-sct-category-cs supplement appended at file end, detached from its explanatory comment."
+    },
+    {
+      "kind": "mechanical",
+      "text": "New example example-servicerequest-chest-xray lacks language."
+    }
+  ]
+}
