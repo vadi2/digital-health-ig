@@ -1,0 +1,15 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 477,
+  "head_before": "476d3d92b1bfe55dcb9db0cdeaa1ceaef649143c",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "Nothing links to the generated page: no page in input/pagecontent, no menu entry and nothing in sushi-config.yaml refers to clinical-views.html, so it ships only as a loose asset under input/images. Decide where readers open it (header, menu or a page) before merging."},
+    {"kind": "author", "text": "No changelog entry for the new page under ### In development in en/ru/uz (AGENTS.md). Its wording depends on how the page is surfaced (compare the Search entry, 'opened from the page header'), so it follows the linking decision."},
+    {"kind": "author", "text": "input/images/clinical-views.js (917 KB) is generated from a local IG Publisher output/ and committed; no workflow regenerates it, so it goes stale whenever a profile, binding or example changes. It matches main today (all 51 profiles present, new uzpharminfo.uz registrationNumber and boxGroupId URIs). Decide whether CI regenerates it or a release checklist step does."}
+  ]
+}
