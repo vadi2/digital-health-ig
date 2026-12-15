@@ -1,0 +1,17 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 524,
+  "head_before": "f97b5f81b2b57ee1754270d0f1327f1c6070e1b2",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "The FSH example gives the real code gencl-0001-00002 \"Qabulxona tashxisi\" (Diagnosis of the admission department) in DiagnosisTypeCS a new display \"Eskirgan tashxis turi\" (obsolete diagnosis type), and names the unrelated real code gencl-0001-00003 \"Asosiy tashxis\" (Main diagnosis) as its replacement. That breaks the section's own rule against reusing a code for another meaning. Use a placeholder code, or keep the real display and add only the properties."},
+    {"kind": "author", "text": "The compose.inactive = false advice: under a required binding, the ValueSet then also fails stored resources that hold the retired code, which contradicts 'stored data can still be read'. R5 leaves inclusion to the implementation when compose.inactive is absent, and an FSH 'exclude' also removes a code without a JSON ValueSet. The section should say when to exclude inactive codes and that doing so is a breaking change to the expansion."},
+    {"kind": "author", "text": "When the section calls a retirement a Breaking change ('a code that systems already send'), it differs from the project's definition in review-dhp-pr references/breaking-change-history.md (valid against the last release tag stops being valid). It also omits transition rules 4-5: deprecate for a release before retiring, and an old-to-new table in all three changelogs."},
+    {"kind": "mechanical", "text": "The ig-publisher CI failure is stale and not caused by this docs-only PR (it changes only modelling-guidelines*.md, which the build does not read). The last push (2026-12-07 13:26) predates main's #525 (14:02), which accepted the tx.fhir.org TX_SPECIAL_CODE_SYSTEM_SENT errors. Re-running CI should clear it; the merge with main is clean, so no merge was needed."},
+    {"kind": "author", "text": "Minor: the 'deprecated' case names deprecationDate but the snippet declares no deprecationDate property; the comment value is English in an Uzbek-default CodeSystem and records no reason for inactivation (terminology-quality-checklist 1.4b)."}
+  ]
+}
