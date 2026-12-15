@@ -1,0 +1,22 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 540,
+  "head_before": "8f4c36a0c7b9fd757bfda5e9d3343b299774aec0",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "2d3fc22", "what": "Merge upstream main; changelog conflicts resolved by moving the ResearchStudy entry into the new In development section at its sorted place (en, ru, uz)"},
+    {"sha": "5c31072", "what": "Add $research-study-status alias and use it in the ResearchStudy example instead of the inline URL (guideline 5.5)"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "progressStatus is 0..* in R5 (a timeline of states with actual and period), but the profile and the progress-state SearchParameter (expression ResearchStudy.progressStatus.state) treat it as one current state. The documented Patient Portal query status=active&progress-state=...|recruiting (Recruiting) also matches a study whose history has a past or planned recruiting entry and is now closed-to-accrual (Closed to Accrual). Decide: constrain progressStatus to 0..1 holding the current actual state, or keep 0..* and narrow the expression, e.g. progressStatus.where(actual = true and period.end.empty()).state."},
+    {"kind": "author", "text": "The SearchParameter description and the notes page (en/ru/uz) say base FHIR R5 has no search parameter on progressStatus.state. R5 has the composite parameters progress-status-state-actual, progress-status-state-period and progress-status-state-period-actual; a plain token parameter is still justified (composites need every component, and their component definitions are missing from 5.0.0), but the text should say so. Reword together with the decision above."},
+    {"kind": "author", "text": "The consent text is described as versioned, but relatedArtifact.resourceReference = Reference(DocumentReference/example-research-consent-text) is not version-pinned (the questionnaire is pinned with url|1.0.0). Question for the author: if a manager edits the consent text, how does the platform record which wording a patient agreed to (new DocumentReference per version with relatesTo replaces, a _history reference, or Consent.sourceReference on the patient's Consent linked from ResearchSubject.consent)?"},
+    {"kind": "author", "text": "Non-blocking: title and description are what portal patients read, but unlike UZ Core Questionnaire they declare no translation extension slice and the example is Uzbek only, while the questionnaire in the same PR carries ru and en translations."},
+    {"kind": "author", "text": "Non-blocking: example-research-questionnaire is Usage #definition, so the package ships it as a non-example active Questionnaire canonical (same pattern as the existing patient satisfaction questionnaire, likely kept so the url|version canonical resolves). Consider whether that is intended."},
+    {"kind": "mechanical", "text": "PR conflicted with main: main released 0.15.0, so the three changelogs conflicted. Fixed on the fleet branch by merging main and placing the entry under In development / Added in sorted order (Latin before Cyrillic in ru)."},
+    {"kind": "mechanical", "text": "Inline http://hl7.org/fhir/research-study-status URL in the example instead of an alias (guideline 5.5). Fixed."}
+  ]
+}
