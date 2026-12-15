@@ -1,0 +1,21 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 541,
+  "head_before": "a34f0bc166081c4dd209969db937bbc9dfd8238b",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "e2b150e", "what": "Merge main (0.15.0 released); move the changelog entry into In development > Added in en/ru/uz at its sorted place"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "Profile is scoped to one use case: Id uz-core-evidence-request-task, Title 'UZ Core Task Evidence Request', a description that narrows Task to evidence requests, and a fixed code. Modelling guidelines 2.2 ask for uz-core-task / 'UZ Core Task' with use cases after 'such as' (breaking-change kind 1, scoped canonicals renamed in 0.5.0, 0.7.0, 0.8.0). The released referral-approval Task is not a precedent."},
+    {"kind": "author", "text": "task-codes-cs gains evidence-basis (Basis of the evidence collection request), an input type rather than a task type. TaskCodesVS includes the whole system and the released UZCoreReferralApprovalTask binds code to it (required), so evidence-request (Evidence collection request) and evidence-basis (Basis of the evidence collection request) become valid codes for referral approval Tasks too. Needs a separate input-type CodeSystem/ValueSet or a narrowed ValueSet."},
+    {"kind": "author", "text": "Every input is fixed to type evidence-basis (Basis of the evidence collection request) and Reference(UZCoreCondition or UZCoreObservation), so no other input can be added; guideline section 4 prefers an open slice (for example evidenceBasis 1..*)."},
+    {"kind": "author", "text": "requester is neither Must Support nor constrained, so the Ministry of Health employee who creates the request is not recorded; ask whether requester MS (UZCorePractitioner or UZCorePractitionerRole) is wanted or where authorship is kept."},
+    {"kind": "author", "text": "status short and the intro table list 4 statuses (requested, completed, cancelled, entered-in-error) but the required binding to TaskStatusVS allows all Task statuses; either narrow with a stated reason or reword the docs."},
+    {"kind": "author", "text": "statusReason is Must Support but no example instance shows a cancelled request (guideline 5.6); only a partial JSON fragment in the intro."},
+    {"kind": "mechanical", "text": "Conflict with main: main released 0.15.0 and the PR's changelog entries landed under the old section; fixed by merging main and placing the entry under In development > Added in en/ru/uz."}
+  ]
+}
