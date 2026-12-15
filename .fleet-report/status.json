@@ -1,0 +1,20 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 534,
+  "head_before": "998108369254761c126cab993db09fde3c68ecf5",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "a0cbcdd", "what": "Merge main (released 0.15.0); move the DocumentReference changelog entries from the 0.15.0 section to In development in en/ru/uz, at their sorted place"},
+    {"sha": "80d206c", "what": "Align the hand-written JSON in the intro and notes pages (en/ru/uz) to version 1.0.0, matching the FSH example after commit 3176301"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "The intro says the patient's UZ Core Consent points to the version of the consent text that was read, but nothing models it: no Consent example references example-consent-text-document, and the element is not named (policyText or sourceReference). The versioning approach is also open. If each version is a new DocumentReference (status superseded (Superseded) on the old one), relatesTo with code replaces (Replaces) should be Must Support. If one resource is edited in place, the Consent needs a _history reference, because a Reference cannot target the business version string."},
+    {"kind": "author", "text": "A client cannot find the current consent text for a research group by search. The profile has no type, category, identifier or subject rules. Yet the notes Quick Start offers ?identifier= (identifier is not Must Support, and the example has none) and ?status=current (this returns every current DocumentReference). Ask the author to add a type or category code or an identifier system, or to state that only reads by id are supported."},
+    {"kind": "author", "text": "Domain question: the generic UZ Core DocumentReference only makes version, status and content.attachment Must Support, which fits the consent-text use case. Will other documents (discharge summaries, referrals) reuse it? If so, consider subject, type, date and author now, so that adding Must Support later does not tighten a published profile (breaking-change kind 10)."},
+    {"kind": "mechanical", "text": "Conflict with main: 0.15.0 was released, so the PR's changelog entries landed in the released section. Merged main and moved them to In development (fixed)."},
+    {"kind": "mechanical", "text": "The page JSON said version \"1\" while the FSH example says \"1.0.0\" (fixed)."}
+  ]
+}
