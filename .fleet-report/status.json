@@ -1,0 +1,18 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 539,
+  "head_before": "6abb0c958954594f0728370c82c92b0fbe882446",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "e50fc54c5c761f15c904873bb1ebc29a2d02006c", "what": "Merge upstream main; resolve additive changelog conflicts (en/ru/uz) by keeping main's entries and inserting the Group entry in sorted order after Flag"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "author", "text": "GroupMemberExclusionReason value is an unbound CodeableConcept (Extensions.fsh). The ^short promises 'a code and text', but no ValueSet exists and the only example is text-only. Guidelines 5.4 steps 3-5 expect a CodeSystem/ValueSet and a binding with a deliberate strength. Adding a required binding after release would be a breaking change (history kind 9). Author to list the reasons the PHR admin panel offers, search SNOMED CT first, and pick a strength."},
+    {"kind": "author", "text": "member.extension[exclusionReason] is Must Support on UZ Core Group, which shipped in 0.15.0 (history kind 10: MS tightened). The only use case named is the PHR administration panel. Confirm which senders and receivers have this data, or drop MS."},
+    {"kind": "author", "text": "No FSH Instance uses the extension, so the validator never exercises it. The intro JSON (en/ru/uz) excludes example-emma from the measles-vaccinated cohort with reason 'Diagnosis not confirmed', which does not fit a vaccination cohort; the stated use case is a temporary risk group. Author to add a coherent inactive member with period.end and a coded reason to an example Instance and mirror it in the intro."},
+    {"kind": "mechanical", "text": "PR conflicted with main on the three changelogs (both sides additive). Merged and resolved on the fleet branch; SUSHI 0 errors 0 warnings after."}
+  ]
+}
