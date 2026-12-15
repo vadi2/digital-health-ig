@@ -1,0 +1,17 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 495,
+  "head_before": "48225d7061a9326d2de12efb99a6e34ba9f55de2",
+  "bucket": "mechanical",
+  "fix_commits": [
+    {"sha": "b81a9de", "what": "Merge upstream main; resolve ru/uz changelog conflicts and move the en/ru/uz entries from the released 0.14.0/0.15.0 sections to In development > Changed"},
+    {"sha": "81325d3", "what": "Add the vaccinator actor to the hand-written PlanDefinition intro JSON in en/ru/uz so its actorId resolves, matching the FSH example"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "mechanical", "text": "PR conflicted with main after the 0.15.0 release: the ru/uz changelog lines conflicted and git auto-merged the en line into the Version 0.14.0 section. Entries now sit under In development > Changed (both examples shipped in 0.15.0, so Changed is correct)."},
+    {"kind": "mechanical", "text": "StructureDefinition-uz-core-plan-definition-intro.md (en/ru/uz) shows the immunization example JSON with actorId \"vaccinator\" but no actor array, the same dangling pointer the PR fixes in FSH."}
+  ]
+}
