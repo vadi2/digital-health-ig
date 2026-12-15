@@ -1,0 +1,19 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 533,
+  "head_before": "2f44fa253e92f63a468cde71308be4cbb69bff13",
+  "bucket": "author",
+  "fix_commits": [
+    {"sha": "734d6fc2cde99438f41e3a3f18125f2aec398ee7", "what": "Merge main; resolve en/ru/uz changelog conflicts by moving the ResearchSubject entry under In development (0.15.0 was released on main)"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "mechanical", "text": "Conflicts with main in the three changelogs only, because 0.15.0 was released. Resolved on the fleet branch by keeping main and adding the ResearchSubject entry under In development / Added."},
+    {"kind": "author", "text": "All three ResearchSubject examples (UZCoreResearchSubject.fsh:50,64,79) and the intro/notes JSON reference ResearchStudy/example-voluntary-research-study, which does not exist anywhere in the IG. study is 1..1, so every example's central link is unresolvable. Needs a ResearchStudy example (no UZ Core ResearchStudy profile exists, so a base-resource instance)."},
+    {"kind": "author", "text": "Consent example example-research-consent (UZCoreConsent.fsh) says nothing about research: no provision.purpose, period or regulatoryBasis, although UZCoreConsent marks them Must Support and the sibling example-consent fills them. v3-ActReason#HRESCH (healthcare research) in provision.purpose would fit ConsentPurposeOfUseVS."},
+    {"kind": "author", "text": "Examples do not tell one coherent story: the off-study example is dated 2027-03-01 (in the future) and carries only an off-study progress entry with no earlier on-study entry; the intro says the consent becomes inactive on leaving, but the referenced consent is still active; the ineligible example has no consent although the described flow takes consent before the questionnaire."},
+    {"kind": "author", "text": "Question, not blocking: subject is narrowed to UZCorePatient only, dropping Group, Device, Specimen and the other R5 targets that have UZ Core profiles. Confirm patient-only is intended for a Republic-wide profile."}
+  ]
+}
