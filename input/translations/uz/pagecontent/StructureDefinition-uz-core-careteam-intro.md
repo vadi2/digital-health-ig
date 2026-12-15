@@ -12,7 +12,10 @@ Har bir jamoaning `status` maydoni va `subject` maydonida [bemorga havola](Struc
 
 #### UZ Core CareTeam qo'llab-quvvatlashi kerak bo'lgan elementlar
 
-Tizim jamoa holati, bemor, ishtirokchilar, ularga havolalar va ishtirok davrlarini qo'llab-quvvatlaydi. Ishtirok tugashi ma'lum bo'lganda `coveragePeriod.end` maydonini kiriting.
+- jamoa holati (proposed / active / suspended / inactive / entered-in-error);
+- `subject` dagi bemor;
+- har bir ishtirokchi va uning `member` havolasi (Practitioner, PractitionerRole yoki Organization);
+- har bir ishtirokchining `coveragePeriod` dagi ishtirok davri: `start` boshlanishi va ma'lum bo'lganda `end` tugashi.
 
 ### Berilgan sanadagi ishtirok {#participation}
 

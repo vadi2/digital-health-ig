@@ -12,7 +12,10 @@ UZ Core CareTeam описывает, кто участвует в оказани
 
 #### Поддерживаемые элементы UZ Core CareTeam
 
-Система поддерживает статус команды, пациента, участников, ссылки на них и периоды участия. Указывайте `coveragePeriod.end`, когда известно окончание участия.
+- статус команды (proposed / active / suspended / inactive / entered-in-error);
+- пациент в `subject`;
+- каждый участник со ссылкой `member` (Practitioner, PractitionerRole или Organization);
+- период участия каждого участника в `coveragePeriod`: начало `start` и окончание `end`, когда оно известно.
 
 ### Участие на заданную дату {#participation}
 

@@ -10,7 +10,10 @@ Every team has a `status` and a [patient](StructureDefinition-uz-core-patient.ht
 
 #### Each UZ Core CareTeam Must Support
 
-Systems support the team status, patient, participants, their member references and their periods of participation. Include `coveragePeriod.end` when the end is known.
+- the team status (proposed / active / suspended / inactive / entered-in-error);
+- the patient in `subject`;
+- each participant, with its `member` (a Practitioner, PractitionerRole or Organization);
+- each participant's period of participation in `coveragePeriod`: the `start`, and the `end` when it is known.
 
 ### Participation on a given date {#participation}
 
