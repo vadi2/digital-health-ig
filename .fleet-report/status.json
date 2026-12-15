@@ -1,0 +1,61 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 478,
+  "head_before": "26fd4c31a5fbe6da352b0f66cedb678a7d4ae76c",
+  "bucket": "author",
+  "fix_commits": [
+    {
+      "sha": "396d390",
+      "what": "Merge upstream main; resolve NamingSystem, IdentifierDomainCS and changelog conflicts, move PR changelog entries under In development"
+    },
+    {
+      "sha": "354895e",
+      "what": "Complete uz display and ru name of sbnam-0004-00019 and sbnam-0004-00020 (meat- and fish-based complementary foods)"
+    }
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {
+      "kind": "author",
+      "text": "Breaking change filed as Changed: Specimen.subject, AdverseEvent.suspectEntity.instance, SupplyDelivery.suppliedItem.item and PlanDefinition subject allowed base Substance/SubstanceDefinition in 0.15.0 and now accept only UZ Core Substance/SubstanceDefinition (breaking-change kind 11). Those profiles are scoped to sanitary-epidemiological samples, with instance = true and code.reference 1..1 to an LIS SES reference list entry, so a suspect chemical, a supplied reagent or a drug substance can no longer be sent. Either keep the base targets alongside, or widen the profiles' scope and descriptions and move the entry to Breaking changes in en/ru/uz."
+    },
+    {
+      "kind": "author",
+      "text": "The lot identifier system https://dhp.uz/fhir/core/sid/prd/uz/substance-lot is shared by all manufacturers, but its NamingSystem says a batch number is unique only within its manufacturer. That breaks modelling guideline 2.8 (scope the system by issuer). It needs a design decision before release: scope by manufacturer, or require assigner."
+    },
+    {
+      "kind": "author",
+      "text": "UZ Core Substance carries the LIS SES sample number and the amount taken, which UZ Core Specimen already models (identifier, collection.quantity), while the Specimen also points at this Substance as its subject. Ask which resource owns each value. Also ask which senders can always supply a SubstanceDefinition, given code.reference 1..1."
+    },
+    {
+      "kind": "author",
+      "text": "Substance.category (0..*) binds extensible to the 4-code SNOMED SubstanceSampleCategoryVS on the whole element, replacing the base substance-category binding (kinds 15 and 16). Use an open slice, as SubstanceDefinition.classification already does. SubstanceDefinition.code.code is likewise bound on every repetition of code."
+    },
+    {
+      "kind": "author",
+      "text": "SubstanceNamesCS sample categories 0031 to 0047 name sampling places rather than substances, e.g. sbnam-0041-00001 \"Ofis / Ma'muriy xona\" (Office / administrative room), which is mapped to 15158005 Air. The place belongs in Specimen.collection or Location, or the names should say \"air of an office\"."
+    },
+    {
+      "kind": "author",
+      "text": "SNOMED supplement gives 227553009 Seasoning and 24515005 Spice the same Uzbek name \"Ziravor\"."
+    },
+    {
+      "kind": "author",
+      "text": "Observation.subject now also accepts UZ Core Substance, but no changelog entry mentions it."
+    },
+    {
+      "kind": "author",
+      "text": "CI reported no checks on the PR (it was conflicting), so no IG Publisher run has validated it. All 545 SNOMED CT codes were checked: active in the International Edition and present on tx.fhir.org."
+    },
+    {
+      "kind": "mechanical",
+      "text": "Conflicts with main (Namingsystems.fsh, IdentifierDomainCS.fsh, three changelogs): both sides additive. The PR's changelog entries had landed in the released 0.14.0 section and now sit under In development."
+    },
+    {
+      "kind": "mechanical",
+      "text": "sbnam-0004-00019 and sbnam-0004-00020 (meat- and fish-based complementary foods) had Uzbek displays \"Go'sht\" (Meat) and \"Baliq\" (Fish) and truncated Russian names. Now worded like sbnam-0004-00021, in the FSH and the pre-generated JSON."
+    }
+  ]
+}
