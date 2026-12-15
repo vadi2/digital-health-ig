@@ -1,0 +1,15 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 556,
+  "head_before": "d66361d24bcae9fa5e92862fae18e1a79a9f22f5",
+  "bucket": "mechanical",
+  "fix_commits": [
+    {"sha": "f25142eb8d5c095228fe5b99882fdcf309f2679e", "what": "Merge main; resolve changelog conflict in en/ru/uz by keeping main's Added (Registry status) entry and the PR's Documentation entry under In development"}
+  ],
+  "merged_main": true,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {"kind": "mechanical", "text": "Conflicts with main since #522 (Registry Status CodeSystem and ValueSet) landed: both add to the In development section of changelog.md in en/ru/uz. Resolved additively on the fleet branch."}
+  ]
+}
