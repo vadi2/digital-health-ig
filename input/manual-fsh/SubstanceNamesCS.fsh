@@ -712,15 +712,15 @@ Description: "National codes for the water, air, soil and food products that sam
   * ^designation[+].language = #en
   * ^designation[=].value = "Children's biscuits"
 
-* #sbnam-0004-00019 "Go'sht"
+* #sbnam-0004-00019 "Go'sht asosidagi qo'shimcha ovqatlanish mahsulotlari"
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Продукты прикорма на мясной"
+  * ^designation[=].value = "Продукты прикорма на мясной основе"
   * ^designation[+].language = #en
   * ^designation[=].value = "Meat-based complementary foods"
 
-* #sbnam-0004-00020 "Baliq"
+* #sbnam-0004-00020 "Baliq asosidagi qo'shimcha ovqatlanish mahsulotlari"
   * ^designation[0].language = #ru
-  * ^designation[=].value = "Продукты прикорма на рыбной"
+  * ^designation[=].value = "Продукты прикорма на рыбной основе"
   * ^designation[+].language = #en
   * ^designation[=].value = "Fish-based complementary foods"
 
