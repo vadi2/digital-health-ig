@@ -46,7 +46,7 @@ The consent text carries its `version` and the text itself in `attachment.data`,
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1",
+  "version": "1.0.0",
   "status": "current",
   "content": [{
     "attachment": {

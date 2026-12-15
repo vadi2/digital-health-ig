@@ -48,7 +48,7 @@ Rozilik matnida `version` versiyasi va `attachment.data` da base64 ko'rinishida 
     "profile": ["https://dhp.uz/fhir/core/StructureDefinition/uz-core-documentreference"]
   },
   "language": "uz",
-  "version": "1",
+  "version": "1.0.0",
   "status": "current",
   "content": [{
     "attachment": {
