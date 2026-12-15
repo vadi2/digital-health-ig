@@ -15,6 +15,9 @@ Description: "Uzbekistan Core CareTeam profile, used to document the people and 
   * coveragePeriod ^short = "Period of the member's participation in the care team"
   * coveragePeriod.start 1..1 MS
   * coveragePeriod.end MS
+  * onBehalfOf only Reference(UZCoreOrganization)
+* reason only CodeableReference(UZCoreCondition)
+* managingOrganization only Reference(UZCoreOrganization)
 
 Instance: example-careteam-membership
 InstanceOf: UZCoreCareTeam
