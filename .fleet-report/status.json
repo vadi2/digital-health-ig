@@ -1,0 +1,16 @@
+{
+  "repo": "digital-health-ig",
+  "pr": 537,
+  "head_before": "c41ea237d0ddfa356ae493c5859aae840b7871db",
+  "bucket": "author",
+  "fix_commits": [],
+  "merged_main": false,
+  "sushi_errors_before": 0,
+  "sushi_errors_after": 0,
+  "findings": [
+    {
+      "kind": "author",
+      "text": "Superseded: the PR's only content commit 7ea14af (11 location types organ0001.00146 to organ0001.00156, plus the moved organ0001.00145 Tish jarrohlik / Dental surgery, and changelog lines) was squashed into main by #543 (2dabeb6, same author). git diff upstream-main...pr-537 is empty and location-types.fsh / CodeSystem-location-types-cs.json on main are identical to the PR head. Nothing left to merge; the PR should be closed as superseded rather than merged."
+    }
+  ]
+}
